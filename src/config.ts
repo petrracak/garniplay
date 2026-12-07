@@ -11,9 +11,29 @@ export const SITE = {
 };
 
 export const LEGAL = {
-  terms: '#',
-  privacy: '#',
-  support: '#',
+  terms: '/termos',
+  privacy: '/privacidade',
+  support: '/suporte',
+};
+
+/** Quem vende e responde pelo site (rodapé e textos legais — Decreto 7.962/2013). */
+export const COMPANY = {
+  name: 'INSTITUTO DE PRATICA DA APRENDIZAGEM E POTENCIALIZACAO HUMANA LTDA',
+  cnpj: '35.787.945/0001-80',
+  address: 'Rua Rubens José da Roza, 09 · CEP 89230-838 · Joinville/SC',
+  email: 'contato@fernandagarnizet.com',
+};
+
+/**
+ * Rastreamento. O GTM é carregado só na página de vendas e no upsell.
+ * O Pixel da Meta é configurado DENTRO do GTM e dispara no evento `consentEvent`,
+ * que o site envia uma única vez por carregamento, e só se o visitante aceitou os cookies.
+ */
+export const TRACKING = {
+  gtmId: 'GTM-TT98GKVT',
+  consentEvent: 'garniplay_consent_granted',
+  /** parâmetros repassados dos anúncios para o checkout da Hotmart */
+  forwardParams: ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'src', 'sck'],
 };
 
 /**

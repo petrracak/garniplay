@@ -22,9 +22,10 @@ import CtaFinal from '../components/CtaFinal.astro';
 import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
 import Motion from '../components/Motion.astro';
+import UtmForward from '../components/UtmForward.astro';
 ---
 
-<Base>
+<Base tracking>
   <VturbHead slot="head" video={VSL.garniplay} />
   <HeroVsl />
   <!-- Tudo abaixo do vídeo aparece no pitch (delay da VTurb, ver VSL em config.ts) -->
@@ -51,4 +52,5 @@ import Motion from '../components/Motion.astro';
   <Footer />
   <StickyCta />
   <Motion />
+  <UtmForward />
 </Base>

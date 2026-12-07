@@ -1,0 +1,24 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { COMPANY, LEGAL } from '../config';
+---
+
+<Legal title="Suporte" description="Fale com a equipe do Garniplay e do IPS.">
+  <p>Precisa de ajuda com o Garniplay ou o IPS? Fale com a gente.</p>
+  <ul>
+    <li>E-mail: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+  </ul>
+  <p>Respondemos em até 5 dias. Para agilizar, informe o e-mail usado na compra, o produto e o que aconteceu. Nunca envie senha ou dados de cartão.</p>
+
+  <h2>Não recebi o acesso</h2>
+  <p>Procure o e-mail da Hotmart na caixa de entrada e no spam, usando o endereço informado na compra. Pagamentos que dependem de compensação liberam o acesso só após a aprovação. Se não encontrar, escreva para nós.</p>
+
+  <h2>Quero cancelar e receber o reembolso</h2>
+  <p>Você tem 7 dias para desistir, sem justificar. Peça pela Hotmart, na área da sua compra, ou pelo nosso e-mail. Confirmamos o recebimento do pedido.</p>
+
+  <h2>Problema no pagamento</h2>
+  <p>Confira os dados e o limite do cartão ou tente outra forma de pagamento. Em caso de cobrança que você não reconhece, escreva para nós.</p>
+
+  <h2>Meus dados pessoais</h2>
+  <p>Pedidos sobre dados pessoais podem ser enviados ao mesmo e-mail. Veja a <a href={LEGAL.privacy}>Política de Privacidade</a>.</p>
+</Legal>

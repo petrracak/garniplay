@@ -1,0 +1,36 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { COMPANY } from '../config';
+---
+
+<Legal title="Termos de Uso" description="Termos de Uso do Garniplay e do IPS." updated="01/12/2026">
+  <h2>1. Quem somos</h2>
+  <p>Este site é mantido por {COMPANY.name}, CNPJ {COMPANY.cnpj}, com endereço em Rua Rubens José da Roza, 09, CEP 89230-838, Joinville/SC. Contato: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>
+
+  <h2>2. O que oferecemos</h2>
+  <p>O Garniplay é uma biblioteca digital de materiais para apoiar o trabalho psicopedagógico. O IPS (Intervenção Psicopedagógica de Sucesso) é uma formação on-line oferecida à parte. O conteúdo de cada oferta é o descrito na respectiva página de venda.</p>
+
+  <h2>3. Uso profissional e limites</h2>
+  <p>Os materiais têm finalidade educacional e de apoio. Eles não substituem formação, avaliação ou raciocínio clínico, nem garantem resultado em um prazo determinado. A escolha e a aplicação de cada material são responsabilidade de quem o utiliza.</p>
+
+  <h2>4. Compra e pagamento</h2>
+  <p>A compra é processada pela Hotmart, sujeita também aos termos dela. Preço, formas de pagamento, parcelas e eventuais juros são informados no checkout antes da confirmação. A compra com um clique, quando oferecida, só é cobrada após a sua confirmação.</p>
+
+  <h2>5. Acesso</h2>
+  <p>O acesso é liberado após a aprovação do pagamento e vale por 1 ano. As instruções são enviadas ao e-mail informado na compra. O acesso é pessoal e intransferível.</p>
+
+  <h2>6. Arrependimento e reembolso</h2>
+  <p>Você pode desistir da compra em até 7 dias, sem justificar, e receber o valor de volta, conforme o artigo 49 do Código de Defesa do Consumidor. Peça pela Hotmart ou pelo e-mail <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>. O prazo de cada produto, inclusive o IPS, é contado separadamente. O estorno segue os prazos do meio de pagamento.</p>
+
+  <h2>7. Direitos autorais</h2>
+  <p>Textos, atividades, jogos, vídeos e marcas são protegidos. Você pode usar e imprimir os materiais nos seus próprios atendimentos. Não é permitido revender, compartilhar o acesso, redistribuir os arquivos ou publicá-los.</p>
+
+  <h2>8. Dados de terceiros</h2>
+  <p>Não envie à plataforma nem ao suporte nomes, laudos ou outros dados que identifiquem crianças, aprendentes ou pacientes.</p>
+
+  <h2>9. Suspensão do acesso</h2>
+  <p>O acesso pode ser suspenso em caso de violação destes Termos, como compartilhamento ou revenda, após aviso e oportunidade de esclarecimento. Isso não afasta direitos previstos em lei.</p>
+
+  <h2>10. Alterações e lei aplicável</h2>
+  <p>Mudanças são publicadas nesta página e não reduzem direitos de compras já feitas. Aplica-se a lei brasileira, e o consumidor pode recorrer ao foro do seu domicílio.</p>
+</Legal>

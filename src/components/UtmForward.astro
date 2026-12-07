@@ -1,0 +1,62 @@
+---
+// Repassa ao checkout da Hotmart os parâmetros que chegaram na página (UTMs, fbclid, src, sck),
+// mantendo o ?off=... do link. Se o anúncio não mandar `sck`, ele é montado a partir das UTMs
+// (campanha|anúncio) para a origem aparecer nos relatórios da Hotmart.
+// Os parâmetros ficam guardados na sessão: se a pessoa navegar (ex.: abrir os Termos) e voltar,
+// o checkout continua recebendo a origem.
+import { TRACKING } from '../config';
+---
+
+<script is:inline define:vars={{ keys: TRACKING.forwardParams }}>
+  (function () {
+    var STORE = 'gp_params';
+    var params = {};
+    try { params = JSON.parse(sessionStorage.getItem(STORE) || '{}'); } catch (e) {}
+
+    // o que veio na URL atual tem prioridade sobre o que estava guardado
+    var url = new URLSearchParams(location.search);
+    var fresh = keys.some(function (k) { return url.get(k); });
+    if (fresh) {
+      params = {};
+      keys.forEach(function (k) { var v = url.get(k); if (v) params[k] = v; });
+    }
+
+    // sck a partir das UTMs: campanha|anúncio (ou só a origem, se não houver campanha/anúncio)
+    if (!params.sck) {
+      var sck = [params.utm_campaign, params.utm_content].filter(Boolean).join('|') || params.utm_source;
+      if (sck) params.sck = sck;
+    }
+
+    try { sessionStorage.setItem(STORE, JSON.stringify(params)); } catch (e) {}
+    if (!Object.keys(params).length) return;
+
+    var decorateLink = function (a) {
+      var u = new URL(a.href);
+      Object.keys(params).forEach(function (k) { u.searchParams.set(k, params[k]); });
+      if (a.href !== u.toString()) a.href = u.toString();
+    };
+    var decorate = function (root) {
+      (root || document).querySelectorAll('a[href*="pay.hotmart.com"]').forEach(decorateLink);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { decorate(); });
+    else decorate();
+
+    // Botões que aparecem depois (ex.: os botões de compra da VTurb, liberados no pitch)
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        if (m.type === 'attributes') { if (m.target.matches && m.target.matches('a[href*="pay.hotmart.com"]')) decorateLink(m.target); }
+        else m.addedNodes.forEach(function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.matches('a[href*="pay.hotmart.com"]')) decorateLink(n);
+          decorate(n);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+
+    // Garantia extra: confere o link no momento do clique, antes de sair da página
+    document.addEventListener('click', function (e) {
+      var a = e.composedPath ? e.composedPath().find(function (el) { return el.tagName === 'A' && el.href && el.href.indexOf('pay.hotmart.com') > -1; }) : null;
+      if (a) decorateLink(a);
+    }, true);
+  })();
+</script>

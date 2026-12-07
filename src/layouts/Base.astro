@@ -2,16 +2,19 @@
 import '../styles/global.css';
 import lexendUrl from '@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url';
 import nunitoUrl from '@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2?url';
-import { SITE } from '../config';
+import { SITE, TRACKING } from '../config';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
   title?: string;
   description?: string;
   /** páginas de pós-compra não devem aparecer no Google */
   noindex?: boolean;
+  /** carrega o Google Tag Manager (página de vendas e upsell) */
+  tracking?: boolean;
 }
 
-const { title = SITE.title, description = SITE.description, noindex = false } = Astro.props;
+const { title = SITE.title, description = SITE.description, noindex = false, tracking = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.jpg', Astro.site);
 
@@ -53,9 +56,43 @@ const fontFaces = `
     <style is:inline set:html={fontFaces}></style>
 
     <script is:inline>document.documentElement.classList.add('js');</script>
+
+    {tracking && (
+      <>
+        {/* Consentimento: tudo negado até o visitante aceitar no aviso de cookies.
+            Se ele já aceitou antes, libera e avisa o GTM uma única vez neste carregamento. */}
+        <script is:inline define:vars={{ consentEvent: TRACKING.consentEvent }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+            wait_for_update: 500,
+          });
+          window.gpConsentEvent = consentEvent;
+          try {
+            if (localStorage.getItem('gp_consent') === 'granted') {
+              gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+              window.__gpConsentSent = true;
+              dataLayer.push({ event: consentEvent });
+            }
+          } catch (e) {}
+        </script>
+        {/* Google Tag Manager */}
+        <script is:inline define:vars={{ gtmId: TRACKING.gtmId }}>
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtmId);
+        </script>
+      </>
+    )}
     <slot name="head" />
   </head>
   <body>
+    {tracking && (
+      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${TRACKING.gtmId}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    )}
     <slot />
+    <CookieBanner />
   </body>
 </html>

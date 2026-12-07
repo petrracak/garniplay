@@ -1,0 +1,82 @@
+---
+// Layout das páginas institucionais (Termos, Privacidade, Suporte): leitura confortável, mesma marca.
+import { Image } from 'astro:assets';
+import Base from './Base.astro';
+import Footer from '../components/Footer.astro';
+import logo from '../assets/brand/logo-colorida.png';
+
+interface Props {
+  title: string;
+  description: string;
+  updated?: string;
+}
+const { title, description, updated } = Astro.props;
+---
+
+<Base title={`${title} | Garniplay`} description={description}>
+  <header class="lg-head">
+    <div class="container lg-head__inner">
+      <a href="/" aria-label="Garniplay — página inicial">
+        <Image src={logo} alt="Garniplay" widths={[150, 300]} sizes="130px" width={130} loading="eager" />
+      </a>
+    </div>
+  </header>
+
+  <main class="lg">
+    <div class="container lg__inner">
+      <h1 class="lg__title">{title}</h1>
+      {updated && <p class="lg__updated">Última atualização: {updated}</p>}
+      <div class="lg__body">
+        <slot />
+      </div>
+    </div>
+  </main>
+
+  <Footer stickyBar={false} />
+</Base>
+
+<style>
+  .lg-head { border-bottom: 1px solid var(--line); background: #fff; }
+  .lg-head__inner { display: flex; align-items: center; min-height: 72px; }
+  .lg-head img { width: 130px; height: auto; }
+
+  .lg { background: var(--paper); padding-block: clamp(40px, 7vw, 80px); }
+  .lg__inner { max-width: calc(760px + var(--gutter) * 2); }
+  .lg__title { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); letter-spacing: -0.035em; }
+  .lg__updated { margin: 10px 0 0; font-size: 0.875rem; color: var(--muted); }
+
+  .lg__body {
+    margin-top: 32px;
+    padding: 28px 22px;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .lg__body :global(h2) {
+    margin: 32px 0 10px;
+    font-size: 1.1875rem;
+    letter-spacing: -0.015em;
+    color: var(--grape);
+  }
+  .lg__body :global(h2:first-child) { margin-top: 0; }
+  .lg__body :global(ul) { padding-left: 1.2em; }
+  .lg__body :global(li) { margin: 6px 0; }
+  .lg__body :global(a) { color: var(--grape); font-weight: 700; }
+
+  /* Tabela da Política de Privacidade: vira cartões no celular */
+  .lg__body :global(table) { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9375rem; }
+  .lg__body :global(th), .lg__body :global(td) { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .lg__body :global(th) { background: var(--lilac); color: var(--ink); font-family: var(--font-display); font-weight: 600; }
+  @media (max-width: 640px) {
+    .lg__body :global(thead) { display: none; }
+    .lg__body :global(tr) { display: block; margin-bottom: 12px; padding: 12px 14px; border-radius: 14px; background: var(--lilac); }
+    .lg__body :global(td) { display: block; padding: 4px 0; border: 0; }
+    .lg__body :global(td::before) { content: attr(data-label) ': '; font-weight: 800; color: var(--ink); }
+  }
+
+  @media (min-width: 768px) {
+    .lg__body { padding: 44px 48px; }
+  }
+</style>

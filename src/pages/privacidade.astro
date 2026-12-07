@@ -1,0 +1,55 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { COMPANY } from '../config';
+
+const rows = [
+  ['Nome, e-mail, telefone e documento informados na compra', 'Processar o pedido, liberar o acesso e atender você', 'Execução do contrato'],
+  ['Dados da transação', 'Cobrança, reembolso, notas e registros', 'Execução do contrato e obrigação legal'],
+  ['Mensagens enviadas ao suporte', 'Responder e acompanhar o pedido', 'Execução do contrato'],
+  ['Cookies, identificadores, endereço IP, dados do aparelho, páginas visitadas e eventos de compra', 'Medir anúncios, analisar o site e mostrar publicidade', 'Consentimento'],
+];
+---
+
+<Legal title="Política de Privacidade" description="Como o Garniplay trata os seus dados pessoais, conforme a LGPD." updated="01/12/2026">
+  <h2>1. Quem é responsável pelos seus dados</h2>
+  <p>{COMPANY.name}, CNPJ {COMPANY.cnpj}, Rua Rubens José da Roza, 09, CEP 89230-838, Joinville/SC. Canal de privacidade: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>
+
+  <h2>2. Quais dados tratamos e para quê</h2>
+  <table>
+    <thead><tr><th>Dados</th><th>Finalidade</th><th>Base legal</th></tr></thead>
+    <tbody>
+      {rows.map(([d, f, b]) => (
+        <tr><td data-label="Dados">{d}</td><td data-label="Finalidade">{f}</td><td data-label="Base legal">{b}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p>Os dados de cartão são tratados pela plataforma de pagamento. Nós não os armazenamos.</p>
+
+  <h2>3. Cookies e pixel</h2>
+  <p>Usamos o Google Tag Manager e o Pixel da Meta, além da API de Conversões, que envia eventos pelo servidor. Isso permite saber se um anúncio gerou visita ou compra e direcionar publicidade. Dados de contato podem ser enviados à Meta em formato codificado (hash) para esse reconhecimento.</p>
+  <p>Você pode recusar os cookies não necessários no aviso do site ou apagá-los no navegador. A recusa não impede a compra. Para mudar sua escolha a qualquer momento, use <a href="#" data-cookie-prefs>Preferências de cookies</a>.</p>
+
+  <h2>4. Com quem compartilhamos</h2>
+  <ul>
+    <li>Hotmart: pagamento, entrega do acesso e reembolso.</li>
+    <li>Meta e Google: medição e publicidade.</li>
+    <li>Fornecedores de hospedagem, e-mail e atendimento.</li>
+    <li>Autoridades, quando houver obrigação legal.</li>
+  </ul>
+  <p>Não vendemos dados pessoais.</p>
+
+  <h2>5. Transferência internacional</h2>
+  <p>Alguns desses fornecedores podem tratar dados fora do Brasil. Nesses casos, a transferência deve seguir as hipóteses e garantias previstas na LGPD.</p>
+
+  <h2>6. Por quanto tempo guardamos</h2>
+  <p>Guardamos os dados pelo tempo necessário à finalidade e aos prazos legais, fiscais e de defesa de direitos. Dados tratados com consentimento deixam de ser usados quando ele é retirado, salvo quando a lei exigir a guarda.</p>
+
+  <h2>7. Seus direitos</h2>
+  <p>Você pode pedir confirmação e acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e sobre a opção de não consentir, e revogar o consentimento. O pedido é gratuito: escreva para <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>. Podemos confirmar a sua identidade antes de atender. Você também pode recorrer à ANPD.</p>
+
+  <h2>8. Crianças e adolescentes</h2>
+  <p>O site é destinado a profissionais adultos. Não pedimos dados de crianças nem de pacientes, e eles não devem ser enviados.</p>
+
+  <h2>9. Segurança e mudanças</h2>
+  <p>Adotamos medidas para proteger os dados, mas nenhum sistema é isento de risco. Mudanças nesta Política são publicadas aqui, com nova data.</p>
+</Legal>

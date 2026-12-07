@@ -1,0 +1,126 @@
+---
+// Aviso de cookies (LGPD / guia de cookies da ANPD): Aceitar e Recusar com o mesmo peso.
+// Aceitar → libera o consentimento no GTM e envia o evento que dispara o Pixel (uma vez por carregamento).
+// Recusar → nada de publicidade/medição é disparado. A escolha fica salva no navegador.
+// O link "Preferências de cookies" do rodapé reabre este aviso.
+import { LEGAL } from '../config';
+---
+
+<div class="cookie" data-cookie role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p class="cookie__text">
+    Usamos cookies para medir o resultado dos nossos anúncios e melhorar a sua experiência. Você pode aceitar ou recusar; a recusa não impede a compra. Saiba mais na <a href={LEGAL.privacy}>Política de Privacidade</a>.
+  </p>
+  <div class="cookie__actions">
+    <button type="button" class="cookie__btn" data-cookie-choice="denied">Recusar</button>
+    <button type="button" class="cookie__btn cookie__btn--accept" data-cookie-choice="granted">Aceitar</button>
+  </div>
+</div>
+
+<style>
+  .cookie {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 70;
+    display: grid;
+    gap: 14px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 18px 18px 16px;
+    border-radius: 20px;
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 20px 50px -12px rgb(30 13 68 / 0.4), 0 0 0 1px rgb(30 13 68 / 0.06);
+    animation: cookie-in 0.45s var(--ease-out) both;
+  }
+  .cookie[hidden] { display: none; }
+  @keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } }
+
+  .cookie__text { margin: 0; font-size: 0.875rem; line-height: 1.5; }
+  .cookie__text a { color: var(--grape); font-weight: 700; }
+
+  .cookie__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* os dois botões têm o mesmo tamanho e destaque: recusar é tão fácil quanto aceitar */
+  .cookie__btn {
+    min-height: 46px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--grape);
+    background: #fff;
+    color: var(--grape);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .cookie__btn--accept { background: var(--grape); color: #fff; }
+  .cookie__btn:hover { background: var(--night); border-color: var(--night); color: #fff; }
+
+  @media (min-width: 768px) {
+    .cookie {
+      left: 24px;
+      right: auto;
+      bottom: 24px;
+      margin: 0;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+      max-width: 720px;
+      padding: 18px 20px;
+    }
+    .cookie__actions { grid-template-columns: auto auto; }
+  }
+</style>
+
+<script>
+  const KEY = 'gp_consent';
+  const banner = document.querySelector<HTMLElement>('[data-cookie]');
+
+  const read = () => {
+    try { return localStorage.getItem(KEY); } catch { return null; }
+  };
+  const save = (v: string) => {
+    try { localStorage.setItem(KEY, v); } catch { /* navegador sem armazenamento: vale só nesta visita */ }
+  };
+
+  type W = Window & {
+    gtag?: (...a: unknown[]) => void;
+    dataLayer?: unknown[];
+    fbq?: (...a: unknown[]) => void;
+    gpConsentEvent?: string;
+    __gpConsentSent?: boolean;
+  };
+  const w = window as W;
+  const all = (v: 'granted' | 'denied') => ({ ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+
+  const choose = (v: 'granted' | 'denied') => {
+    save(v);
+    if (v === 'granted') {
+      w.gtag?.('consent', 'update', all('granted'));
+      // dispara o Pixel uma única vez por carregamento (só em páginas com GTM)
+      if (w.gpConsentEvent && !w.__gpConsentSent) {
+        w.__gpConsentSent = true;
+        w.dataLayer?.push({ event: w.gpConsentEvent });
+      }
+    } else {
+      w.gtag?.('consent', 'update', all('denied'));
+      w.fbq?.('consent', 'revoke');
+    }
+    if (banner) banner.hidden = true;
+  };
+
+  if (banner) {
+    if (!read()) banner.hidden = false;
+    banner.querySelectorAll<HTMLButtonElement>('[data-cookie-choice]').forEach((b) =>
+      b.addEventListener('click', () => choose(b.dataset.cookieChoice as 'granted' | 'denied')),
+    );
+    document.querySelectorAll('[data-cookie-prefs]').forEach((el) =>
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        banner.hidden = false;
+      }),
+    );
+  }
+</script>
