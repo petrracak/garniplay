@@ -1,0 +1,8 @@
+---
+// Upsell do IPS com 20% de desconto. Mesmo conteúdo e mesmo widget da /ips:
+// a oferta de 20% é definida pelo funil da Hotmart que aponta para esta URL.
+import IpsPage from '../components/ips/IpsPage.astro';
+import { UPSELL_20 } from '../config';
+---
+
+<IpsPage offer={UPSELL_20} />

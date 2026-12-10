@@ -25,7 +25,7 @@ export const COMPANY = {
 };
 
 /**
- * Rastreamento. O GTM é carregado só na página de vendas e no upsell.
+ * Rastreamento. O GTM é carregado em todas as páginas.
  * O Pixel da Meta é configurado DENTRO do GTM e dispara no evento `consentEvent`,
  * que o site envia uma única vez por carregamento, e só se o visitante aceitou os cookies.
  */
@@ -41,9 +41,21 @@ export const TRACKING = {
  * A compra e a recusa acontecem no widget "Sales Funnel" da Hotmart; os destinos de cada
  * botão (ex.: /obrigado?upsell=aceito e /obrigado) são configurados no funil da Hotmart.
  */
-export const UPSELL = {
+export type UpsellOffer = { installments: string; cash: string };
+
+/** Oferta cheia do IPS (página /ips). */
+export const UPSELL: UpsellOffer = {
   installments: '12x de R$ 52,50',
   cash: 'R$ 597 à vista',
+};
+
+/**
+ * Oferta de 20% do IPS (página /ips-20). O widget é o mesmo código: quem define a oferta
+ * é o funil da Hotmart que aponta para /ips-20. Os valores abaixo são só o texto da página.
+ */
+export const UPSELL_20: UpsellOffer = {
+  installments: '12x de R$ [CONFIRMAR]',
+  cash: 'R$ [CONFIRMAR] à vista',
 };
 
 /** Página de obrigado (/obrigado). Com ?upsell=aceito mostra a versão Garniplay + IPS. */

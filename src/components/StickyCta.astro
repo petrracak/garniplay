@@ -25,7 +25,7 @@ import { CHECKOUT_URL } from '../config';
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: var(--cookie-h, 0px); /* fica acima do aviso de cookies, se ele estiver aberto */
     z-index: 50;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     background: rgb(255 255 255 / 0.9);

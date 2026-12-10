@@ -1,0 +1,47 @@
+---
+// Página do upsell do IPS, usada por /ips (oferta cheia) e /ips-20 (oferta de 20%).
+// Upsell do IPS — exibido pela Hotmart logo depois da compra do Garniplay.
+// Regras: sem menu, cronômetro, pop-up, WhatsApp, downsell ou segunda oferta.
+// Compra e recusa: widget Sales Funnel da Hotmart (ips/HotmartWidget.astro).
+import Base from '../../layouts/Base.astro';
+import IpsHero from './IpsHero.astro';
+import Garantido from './Garantido.astro';
+import Territorios from './Territorios.astro';
+import Decisoes from './Decisoes.astro';
+import Revelacao from './Revelacao.astro';
+import Muda from './Muda.astro';
+import Prova from './Prova.astro';
+import IpsRecebe from './IpsRecebe.astro';
+import Oferta from './Oferta.astro';
+import Fechamento from './Fechamento.astro';
+import Footer from '../Footer.astro';
+import Motion from '../Motion.astro';
+import VturbHead from '../vturb/VturbHead.astro';
+import { VSL, UPSELL, type UpsellOffer } from '../../config';
+interface Props { offer?: UpsellOffer }
+const { offer = UPSELL } = Astro.props;
+---
+
+<Base
+  title="Compra confirmada | IPS Intervenção Psicopedagógica de Sucesso"
+  description="Seu acesso ao Garniplay está garantido. Conheça o IPS e veja como estruturar a condução da Intervenção do planejamento até a Alta."
+  noindex
+  tracking
+>
+  <VturbHead slot="head" video={VSL.ips} />
+  <IpsHero offer={offer} />
+  <!-- Tudo abaixo do vídeo (e o widget de compra) aparece no pitch, pelo delay da VTurb -->
+  <main id="conteudo" class="esconder">
+    <Garantido />
+    <Territorios />
+    <Decisoes />
+    <Revelacao />
+    <Muda />
+    <Prova />
+    <IpsRecebe />
+    <Oferta offer={offer} />
+    <Fechamento offer={offer} />
+  </main>
+  <Footer stickyBar={false} />
+  <Motion />
+</Base>

@@ -10,11 +10,11 @@ interface Props {
   description?: string;
   /** páginas de pós-compra não devem aparecer no Google */
   noindex?: boolean;
-  /** carrega o Google Tag Manager (página de vendas e upsell) */
+  /** carrega o Google Tag Manager (todas as páginas; o pixel só dispara com consentimento) */
   tracking?: boolean;
 }
 
-const { title = SITE.title, description = SITE.description, noindex = false, tracking = false } = Astro.props;
+const { title = SITE.title, description = SITE.description, noindex = false, tracking = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.jpg', Astro.site);
 

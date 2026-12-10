@@ -4,12 +4,14 @@
 // Fica dentro de .esconder: a VTurb libera no pitch, junto com o resto da página.
 // Atenção: o widget só pode existir UMA vez na página (id fixo exigido pela Hotmart).
 import Icon from '../Icon.astro';
-import { UPSELL } from '../../config';
+import { UPSELL, type UpsellOffer } from '../../config';
+interface Props { offer?: UpsellOffer }
+const { offer = UPSELL } = Astro.props;
 ---
 
 <div id="area-compra" class="buy esconder">
   <p class="buy__terms">
-    <span>{UPSELL.installments} ou {UPSELL.cash}</span>
+    <span>{offer.installments} ou {offer.cash}</span>
     <span><Icon name="check" size={14} stroke={3} /> 1 ano de acesso</span>
     <span><Icon name="shield" size={14} /> garantia própria de 7 dias</span>
   </p>

@@ -8,7 +8,9 @@ import { LEGAL } from '../config';
 
 <div class="cookie" data-cookie role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
   <p class="cookie__text">
-    Usamos cookies para medir o resultado dos nossos anúncios e melhorar a sua experiência. Você pode aceitar ou recusar; a recusa não impede a compra. Saiba mais na <a href={LEGAL.privacy}>Política de Privacidade</a>.
+    <span class="cookie__long">Usamos cookies para medir o resultado dos nossos anúncios e melhorar a sua experiência. Você pode aceitar ou recusar; a recusa não impede a compra. Saiba mais na </span>
+    <span class="cookie__short">Usamos cookies para medir nossos anúncios. </span>
+    <a href={LEGAL.privacy}>Política de Privacidade</a>
   </p>
   <div class="cookie__actions">
     <button type="button" class="cookie__btn" data-cookie-choice="denied">Recusar</button>
@@ -17,60 +19,69 @@ import { LEGAL } from '../config';
 </div>
 
 <style>
+  /* Celular: barra baixa e compacta, encostada no rodapé da tela.
+     Ela publica a própria altura em --cookie-h, e a barra de compra sobe esse tanto (não é coberta). */
   .cookie {
     position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 70;
-    display: grid;
-    gap: 14px;
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 18px 18px 16px;
-    border-radius: 20px;
-    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) 14px;
+    background: rgb(255 255 255 / 0.97);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     color: var(--text);
-    box-shadow: 0 20px 50px -12px rgb(30 13 68 / 0.4), 0 0 0 1px rgb(30 13 68 / 0.06);
-    animation: cookie-in 0.45s var(--ease-out) both;
+    border-top: 1px solid rgb(30 13 68 / 0.1);
+    box-shadow: 0 -8px 24px -12px rgb(30 13 68 / 0.3);
+    animation: cookie-in 0.4s var(--ease-out) both;
   }
   .cookie[hidden] { display: none; }
-  @keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes cookie-in { from { opacity: 0; transform: translateY(100%); } }
 
-  .cookie__text { margin: 0; font-size: 0.875rem; line-height: 1.5; }
+  .cookie__text { flex: 1; margin: 0; font-size: 0.75rem; line-height: 1.35; }
   .cookie__text a { color: var(--grape); font-weight: 700; }
+  .cookie__long { display: none; }
 
-  .cookie__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cookie__actions { display: flex; gap: 6px; flex: none; }
   /* os dois botões têm o mesmo tamanho e destaque: recusar é tão fácil quanto aceitar */
   .cookie__btn {
-    min-height: 46px;
-    padding: 10px 16px;
+    min-height: 38px;
+    padding: 6px 14px;
     border-radius: 999px;
     border: 2px solid var(--grape);
     background: #fff;
     color: var(--grape);
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
   }
   .cookie__btn--accept { background: var(--grape); color: #fff; }
   .cookie__btn:hover { background: var(--night); border-color: var(--night); color: #fff; }
 
+  /* Desktop: cartão no canto inferior esquerdo, longe do vídeo e da barra de compra (que fica no topo) */
   @media (min-width: 768px) {
     .cookie {
       left: 24px;
       right: auto;
       bottom: 24px;
-      margin: 0;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 20px;
       max-width: 720px;
+      gap: 20px;
       padding: 18px 20px;
+      border: 0;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px -12px rgb(30 13 68 / 0.4), 0 0 0 1px rgb(30 13 68 / 0.06);
     }
-    .cookie__actions { grid-template-columns: auto auto; }
+    @keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } }
+    .cookie__text { font-size: 0.875rem; line-height: 1.5; }
+    .cookie__long { display: inline; }
+    .cookie__short { display: none; }
+    .cookie__btn { min-height: 44px; padding: 10px 18px; font-size: 0.9375rem; }
   }
 </style>
 
@@ -93,6 +104,11 @@ import { LEGAL } from '../config';
     __gpConsentSent?: boolean;
   };
   const w = window as W;
+  // altura ocupada pelo banner no celular (a barra de compra e o fim da página sobem esse tanto)
+  const syncHeight = () => {
+    const h = banner && !banner.hidden && innerWidth < 768 ? banner.offsetHeight : 0;
+    document.documentElement.style.setProperty('--cookie-h', `${h}px`);
+  };
   const all = (v: 'granted' | 'denied') => ({ ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
 
   const choose = (v: 'granted' | 'denied') => {
@@ -109,10 +125,13 @@ import { LEGAL } from '../config';
       w.fbq?.('consent', 'revoke');
     }
     if (banner) banner.hidden = true;
+    syncHeight();
   };
 
   if (banner) {
     if (!read()) banner.hidden = false;
+    syncHeight();
+    addEventListener('resize', syncHeight, { passive: true });
     banner.querySelectorAll<HTMLButtonElement>('[data-cookie-choice]').forEach((b) =>
       b.addEventListener('click', () => choose(b.dataset.cookieChoice as 'granted' | 'denied')),
     );
@@ -120,6 +139,7 @@ import { LEGAL } from '../config';
       el.addEventListener('click', (e) => {
         e.preventDefault();
         banner.hidden = false;
+        syncHeight();
       }),
     );
   }

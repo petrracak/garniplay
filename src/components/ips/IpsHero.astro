@@ -3,9 +3,11 @@ import { Image } from 'astro:assets';
 import logoGarniplay from '../../assets/brand/logo-branca.png';
 import VturbPlayer from '../vturb/VturbPlayer.astro';
 import HotmartWidget from './HotmartWidget.astro';
-import { VSL } from '../../config';
+import { VSL, UPSELL, type UpsellOffer } from '../../config';
 import Ring from '../Ring.astro';
 import Icon from '../Icon.astro';
+interface Props { offer?: UpsellOffer }
+const { offer = UPSELL } = Astro.props;
 ---
 
 <div class="confirm" role="status">
@@ -48,7 +50,7 @@ import Icon from '../Icon.astro';
     </div>
 
     <!-- Aceite/recusa: widget da Hotmart, liberado no pitch pela VTurb -->
-    <HotmartWidget />
+    <HotmartWidget offer={offer} />
   </div>
 </header>
 

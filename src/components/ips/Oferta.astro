@@ -1,9 +1,11 @@
 ---
 import Icon from '../Icon.astro';
 import Seal from '../Seal.astro';
-import { UPSELL } from '../../config';
+import { UPSELL, type UpsellOffer } from '../../config';
+interface Props { offer?: UpsellOffer }
+const { offer = UPSELL } = Astro.props;
 
-const [parcelas, valor] = UPSELL.installments.split(' de ');
+const [parcelas, valor] = offer.installments.split(' de ');
 ---
 
 <section class="section oferta" id="oferta" aria-labelledby="oferta-title">
@@ -14,7 +16,7 @@ const [parcelas, valor] = UPSELL.installments.split(' de ');
       <h2 class="price__title" id="oferta-title">IPS — Intervenção Psicopedagógica de Sucesso</h2>
       <p class="price__invest">Invista em</p>
       <p class="price__value"><small>{parcelas} de</small> {valor}</p>
-      <p class="price__cash">ou {UPSELL.cash}</p>
+      <p class="price__cash">ou {offer.cash}</p>
 
       <ul class="price__conds">
         <li><Icon name="clock" size={20} /><b>1 ano</b> de acesso</li>

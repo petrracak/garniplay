@@ -310,3 +310,6 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 /* ---------- Delay da VTurb ---------- */
 /* Escondido até o pitch do vídeo; a VTurb libera no segundo configurado (VturbPlayer.astro). */
 .esconder { display: none; }
+
+/* Espaço no fim da página enquanto o aviso de cookies está aberto no celular */
+body { padding-bottom: var(--cookie-h, 0px); }

@@ -1,7 +1,9 @@
 ---
 import Icon from '../Icon.astro';
 import Ring from '../Ring.astro';
-import { UPSELL } from '../../config';
+import { UPSELL, type UpsellOffer } from '../../config';
+interface Props { offer?: UpsellOffer }
+const { offer = UPSELL } = Astro.props;
 ---
 
 <section class="section fechamento" aria-labelledby="fechamento-title" data-final>
@@ -11,7 +13,7 @@ import { UPSELL } from '../../config';
     <p class="kicker fechamento__kicker" data-reveal style="--kicker-color: var(--pink)">Sua decisão</p>
     <h2 class="h2 fechamento__title" id="fechamento-title" data-reveal style="--d:60ms">A atividade certa orienta a sessão. A visão do processo orienta o caminho.</h2>
     <div class="fechamento__text" data-reveal style="--d:120ms">
-      <p>Nesta página, você pode incluir o IPS agora, com um clique e sem preencher novamente os dados do cartão. A condição apresentada é de {UPSELL.installments} ou {UPSELL.cash}, com 1 ano de acesso e uma garantia própria de 7 dias. Em futuras ofertas, o preço e até a disponibilidade do IPS para compra separada poderão ser diferentes.</p>
+      <p>Nesta página, você pode incluir o IPS agora, com um clique e sem preencher novamente os dados do cartão. A condição apresentada é de {offer.installments} ou {offer.cash}, com 1 ano de acesso e uma garantia própria de 7 dias. Em futuras ofertas, o preço e até a disponibilidade do IPS para compra separada poderão ser diferentes.</p>
       <p>Se este aprofundamento faz sentido para o seu momento profissional, esta é a ocasião de integrar os dois produtos desde o início.</p>
     </div>
     <!-- A compra acontece no widget da Hotmart (abaixo do vídeo); aqui só levamos até ele -->
