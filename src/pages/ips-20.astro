@@ -1,8 +1,10 @@
 ---
-// Upsell do IPS com 20% de desconto. Mesmo conteúdo e mesmo widget da /ips:
-// a oferta de 20% é definida pelo funil da Hotmart que aponta para esta URL.
+// Upsell do IPS para quem comprou o Garniplay com 20% de desconto (oferta off=g8ir1ykx,
+// botão da VTurb que aparece aos 2 minutos). O IPS tem o MESMO preço da /ips: o que muda é o
+// funil. O código do widget é o mesmo; a Hotmart identifica o funil pela oferta comprada,
+// e o funil dessa oferta precisa apontar para esta URL.
 import IpsPage from '../components/ips/IpsPage.astro';
-import { UPSELL_20 } from '../config';
+import { UPSELL } from '../config';
 ---
 
-<IpsPage offer={UPSELL_20} />
+<IpsPage offer={UPSELL} />

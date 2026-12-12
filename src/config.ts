@@ -43,20 +43,12 @@ export const TRACKING = {
  */
 export type UpsellOffer = { installments: string; cash: string };
 
-/** Oferta cheia do IPS (página /ips). */
+/** Preço do IPS: o mesmo na /ips e na /ips-20 (os 20% são no Garniplay, não no IPS). */
 export const UPSELL: UpsellOffer = {
   installments: '12x de R$ 52,50',
   cash: 'R$ 597 à vista',
 };
 
-/**
- * Oferta de 20% do IPS (página /ips-20). O widget é o mesmo código: quem define a oferta
- * é o funil da Hotmart que aponta para /ips-20. Os valores abaixo são só o texto da página.
- */
-export const UPSELL_20: UpsellOffer = {
-  installments: '12x de R$ [CONFIRMAR]',
-  cash: 'R$ [CONFIRMAR] à vista',
-};
 
 /** Página de obrigado (/obrigado). Com ?upsell=aceito mostra a versão Garniplay + IPS. */
 export const THANKS = {
